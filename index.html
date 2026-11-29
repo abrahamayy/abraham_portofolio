@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Abraham | Independent Professional</title>
+  <meta name="description" content="Abraham is an independent professional working across business operations, digital development, administration, and creative problem-solving.">
+  <meta name="theme-color" content="#05060D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abraham | Independent Professional">
+  <meta property="og:description" content="Business operations, digital development, administration, and creative problem-solving.">
+  <meta property="og:image" content="assets/images/og-cover.svg">
+  <meta property="og:url" content="https://your-site.vercel.app">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="space-bg" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#home" class="wordmark" aria-label="Abraham, back to top">Abraham<span class="dot-mark" aria-hidden="true"></span></a>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <ul>
+          <li><a href="#home" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a></li>
+          <li><a href="#works" data-i18n="nav.works">Works</a></li>
+          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">
+          <span class="sr-only" data-i18n="menu">Menu</span>
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section id="home" class="hero section-anchor">
+      <div class="planet" id="planet" aria-hidden="true"><span class="ring"></span></div>
+      <div class="hero-inner">
+        <p class="availability">
+          <span class="availability-dot" aria-hidden="true"></span>
+          <span id="availabilityText"></span>
+        </p>
+        <h1 class="hero-title">Abraham<span class="period">.</span></h1>
+        <p class="hero-sub" data-i18n="hero.sub">Independent Professional.<br>Business-minded. Creative-driven. Solution-oriented.</p>
+        <p class="hero-lead" data-i18n="hero.lead">Exploring ideas, building solutions, and creating meaningful experiences across business and technology.</p>
+        <p class="hero-intro" data-i18n="hero.intro">An independent professional interested in building practical solutions, exploring business opportunities, and turning ideas into meaningful projects. I work across business operations, digital development, administration, and creative problem-solving.</p>
+        <div class="hero-actions">
+          <a href="#works" class="btn btn-primary" data-i18n="hero.cta1">Explore My Universe</a>
+          <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">Establish Connection</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section section-anchor reveal">
+      <div class="grid-asym">
+        <div class="section-head">
+          <h2 data-i18n="story.about">Origin</h2>
+          <p class="section-sub" data-i18n="about.title">A little about how I work.</p>
+        </div>
+        <div class="section-body glass">
+          <p class="lead" data-i18n="about.p1">I'm someone who enjoys understanding how things work, identifying problems, and finding practical ways to solve them.</p>
+          <p data-i18n="about.p2">My experience spans customer-facing operations, business management, administration, and independent digital projects.</p>
+          <p data-i18n="about.p3">I value execution over empty promises, continuous learning over assumptions, and long-term relationships over short-term gains.</p>
+          <dl class="facts">
+            <div><dt data-i18n="about.f1">Name</dt><dd>Abraham</dd></div>
+            <div><dt data-i18n="about.f2">Location</dt><dd>Indonesia</dd></div>
+            <div><dt data-i18n="about.f3">Languages</dt><dd>Indonesian, English</dd></div>
+            <div><dt data-i18n="about.f4">Background</dt><dd data-i18n="about.f4v">Business Operations and Digital Projects</dd></div>
+            <div><dt data-i18n="about.f5">Working approach</dt><dd data-i18n="about.f5v">Independent, adaptable, detail-oriented</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section section-anchor reveal">
+      <div class="section-head wide">
+        <div>
+          <h2 data-i18n="story.cap">Constellation</h2>
+          <p class="section-sub" data-i18n="cap.title">Capabilities</p>
+        </div>
+      </div>
+      <div class="cap-grid" id="capGrid"></div>
+    </section>
+
+    <section id="works" class="section section-anchor reveal">
+      <div class="section-head wide">
+        <div>
+          <h2 data-i18n="story.works">Mission Archive</h2>
+          <p class="section-sub" data-i18n="works.title">Selected works</p>
+        </div>
+        <p class="muted" data-i18n="works.note">Concept projects are shown as concepts. Client names are not disclosed.</p>
+      </div>
+      <div class="works-grid" id="worksGrid"></div>
+    </section>
+
+    <section id="experience" class="section section-anchor reveal">
+      <div class="section-head wide">
+        <div>
+          <h2 data-i18n="story.exp">Journey</h2>
+          <p class="section-sub" data-i18n="exp.title">Experience</p>
+        </div>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section id="services" class="section section-anchor reveal">
+      <div class="section-head wide">
+        <div>
+          <h2 data-i18n="story.svc">What I Offer</h2>
+          <p class="section-sub" data-i18n="svc.title">Services</p>
+        </div>
+        <p class="muted" data-i18n="svc.note">Pricing is discussed per project after a short conversation.</p>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <section id="approach" class="section approach reveal">
+      <div class="approach-inner">
+        <h2 class="approach-title" data-i18n="app.title">How I see work.</h2>
+        <div class="approach-text glass">
+          <p data-i18n="app.p1">I believe good work comes from understanding the problem before rushing toward a solution.</p>
+          <p data-i18n="app.p2">I value clarity, consistency, honest communication, and the ability to execute.</p>
+          <p data-i18n="app.p3">Not every idea deserves to become a business, but every good idea deserves to be examined properly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-anchor contact reveal">
+      <div class="contact-inner">
+        <p class="section-sub" data-i18n="story.contact">Establish Connection</p>
+        <h2 class="contact-title" data-i18n="contact.title">Have something worth building?</h2>
+        <p class="contact-lead" data-i18n="contact.lead">Whether it's a professional opportunity, a collaboration, or a project idea, I'm open to meaningful conversations.</p>
+        <div class="contact-primary">
+          <a id="waPrimary" class="btn btn-primary" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" class="btn btn-ghost" id="copyEmail" data-i18n="contact.copy">Copy email</button>
+          <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+        </div>
+        <ul class="contact-links" id="contactLinks"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Abraham.</p>
+    <p class="muted" data-i18n="footer">Built as a static site.</p>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <span aria-hidden="true">&uarr;</span>
+  </button>
+
+  <div class="modal" id="projectModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+      <img id="modalImg" src="" alt="" width="1200" height="800">
+      <p class="muted" id="modalCat"></p>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <dl class="facts small">
+        <div><dt data-i18n="work.role">Role</dt><dd id="modalRole"></dd></div>
+        <div><dt data-i18n="work.tools">Tools</dt><dd id="modalTools"></dd></div>
+        <div><dt data-i18n="work.status">Status</dt><dd id="modalStatus"></dd></div>
+      </dl>
+      <a id="modalLink" class="btn btn-ghost" href="#" target="_blank" rel="noopener" data-i18n="work.link">Visit project</a>
+    </article>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
