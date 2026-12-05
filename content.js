@@ -158,9 +158,12 @@ const SITE = {
   contact: {
     whatsappNumber: "620000000000",
     whatsappMessage: { en: "Hi Abraham, I'd like to discuss a project.", id: "Halo Abraham, saya ingin mendiskusikan sebuah proyek." },
-    email: "your-email@example.com",
+    email: "mhjabraham@gmail.com",
     linkedin: "https://www.linkedin.com/in/your-profile",
     instagram: "https://www.instagram.com/your-handle",
-    github: "https://github.com/your-username"
+    github: "https://github.com/your-username",
+    telegramHandle: "@machixato",
+    telegramUrl: "https://t.me/machixato",
+    discordUsername: "@plastikamer"
   }
 };

@@ -83,6 +83,16 @@
     "story.exp": "Perjalanan", "story.svc": "Yang Saya Tawarkan", "story.contact": "Bangun Koneksi"
   });
 
+  // Teks kontak tambahan (Telegram, Discord, tombol salin).
+  Object.assign(UI.en, {
+    "contact.telegram": "Telegram", "contact.discord": "Discord",
+    "contact.copyBtn": "Copy", "contact.copiedShort": "Copied", "contact.copyFailShort": "Failed"
+  });
+  Object.assign(UI.id, {
+    "contact.telegram": "Telegram", "contact.discord": "Discord",
+    "contact.copyBtn": "Salin", "contact.copiedShort": "Tersalin", "contact.copyFailShort": "Gagal"
+  });
+
   let lang = "en";
   const t = (key) => (UI[lang][key] !== undefined ? UI[lang][key] : UI.en[key] || key);
   // Pilih teks sesuai bahasa. Kalau berupa string biasa, dikembalikan apa adanya.
@@ -143,21 +153,45 @@
       </article>`).join("");
   }
 
+  // Ikon garis tipis, dekoratif (aria-hidden)
+  const ICONS = {
+    email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg>',
+    discord: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 2 2-4a8 8 0 1 1 15-5z"/></svg>',
+    link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
+  };
+
   function renderContact() {
     const c = SITE.contact;
-    const links = [
-      { label: "contact.whatsapp", href: waLink(), show: !!c.whatsappNumber },
-      { label: "contact.email", href: `mailto:${c.email}`, text: c.email, show: !!c.email },
-      { label: "contact.linkedin", href: c.linkedin, show: !!c.linkedin },
-      { label: "contact.instagram", href: c.instagram, show: !!c.instagram },
-      { label: "contact.github", href: c.github, show: !!c.github }
-    ].filter((l) => l.show);
+    const rows = [
+      { icon: "email", label: "contact.email", href: `mailto:${c.email}`, text: c.email, show: !!c.email },
+      { icon: "link", label: "contact.whatsapp", href: waLink(), show: !!c.whatsappNumber },
+      { icon: "telegram", label: "contact.telegram", href: c.telegramUrl, text: c.telegramHandle, show: !!c.telegramUrl },
+      { icon: "link", label: "contact.linkedin", href: c.linkedin, show: !!c.linkedin },
+      { icon: "link", label: "contact.instagram", href: c.instagram, show: !!c.instagram },
+      { icon: "link", label: "contact.github", href: c.github, show: !!c.github }
+    ].filter((r) => r.show);
 
-    document.getElementById("contactLinks").innerHTML = links.map((l) => `
-      <li><a href="${esc(l.href)}" target="_blank" rel="noopener">
-        <span>${t(l.label)}</span><span class="muted">${esc(l.text || "")}</span>
-      </a></li>`).join("");
+    const linkRows = rows.map((r) => {
+      const ext = /^https?:/.test(r.href) ? ' target="_blank" rel="noopener"' : "";
+      return `<li><a href="${esc(r.href)}"${ext}>
+        <span class="c-icon">${ICONS[r.icon]}</span>
+        <span class="c-label">${t(r.label)}</span>
+        <span class="c-value muted">${esc(r.text || "")}</span>
+      </a></li>`;
+    });
 
+    // Discord: hanya username, dengan tombol salin (bukan tautan)
+    if (c.discordUsername) {
+      linkRows.push(`<li class="contact-row">
+        <span class="c-icon">${ICONS.discord}</span>
+        <span class="c-label">${t("contact.discord")}</span>
+        <span class="c-value">${esc(c.discordUsername)}</span>
+        <button type="button" class="copy-btn" data-copy="${esc(c.discordUsername)}" aria-label="${t("contact.copyBtn")} ${esc(c.discordUsername)}">${t("contact.copyBtn")}</button>
+      </li>`);
+    }
+
+    document.getElementById("contactLinks").innerHTML = linkRows.join("");
     document.getElementById("waPrimary").href = waLink();
   }
 
@@ -297,95 +331,19 @@
       }
       setTimeout(() => (status.textContent = ""), 3000);
     });
-  }
 
-
-  /* ---------- Cosmic layer: starfield, parallax, cursor glow ---------- */
-  function initCosmos() {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isPhone = window.matchMedia("(max-width: 860px)").matches;
-    const canvas = document.getElementById("starfield");
-    const ctx = canvas.getContext("2d");
-    const planet = document.getElementById("planet");
-    let w = 0, h = 0, dpr = 1, stars = [], raf = 0, last = 0;
-
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      w = window.innerWidth; h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
-      canvas.style.width = w + "px"; canvas.style.height = h + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(220, (w * h) / 6500) * (isPhone ? 0.45 : 1));
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        r: Math.random() * 1.2 + 0.2,
-        z: Math.random() * 0.8 + 0.2,       // depth: nearer stars move faster
-        tw: Math.random() * Math.PI * 2,
-        hue: Math.random() < 0.15 ? "169,155,255" : "245,245,255"
-      }));
-    }
-
-    function draw(t) {
-      ctx.clearRect(0, 0, w, h);
-      for (const s of stars) {
-        const a = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(s.tw + t * 0.001 * (0.6 + s.z)));
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${s.hue},${(a * s.z).toFixed(3)})`;
-        ctx.arc(s.x, s.y, s.r * s.z + 0.2, 0, Math.PI * 2);
-        ctx.fill();
+    // Delegasi: tombol salin pada baris Discord
+    document.getElementById("contactLinks").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-copy]");
+      if (!btn) return;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = t("contact.copiedShort");
+      } catch (_) {
+        btn.textContent = t("contact.copyFailShort");
       }
-    }
-
-    function step(t) {
-      // Di HP dibatasi sekitar 30 fps agar hemat baterai
-      if (isPhone && t - last < 33) { raf = requestAnimationFrame(step); return; }
-      last = t;
-      if (!reduce) {
-        for (const s of stars) {
-          s.y += 0.04 * s.z; if (s.y > h) { s.y = 0; s.x = Math.random() * w; }
-        }
-      }
-      draw(t);
-      raf = requestAnimationFrame(step);
-    }
-
-    size();
-    if (reduce) { draw(0); } else { raf = requestAnimationFrame(step); }
-    window.addEventListener("resize", () => { size(); if (reduce) draw(0); });
-    document.addEventListener("visibilitychange", () => {
-      if (reduce) return;
-      if (document.hidden) cancelAnimationFrame(raf);
-      else raf = requestAnimationFrame(step);
+      setTimeout(() => (btn.textContent = t("contact.copyBtn")), 2000);
     });
-
-    // Parallax ringan untuk planet, hanya desktop
-    if (!reduce && !isPhone && planet) {
-      let ticking = false;
-      window.addEventListener("scroll", () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          const y = Math.min(window.scrollY, 1200);
-          planet.style.transform = `translate3d(0, calc(-50% + ${(y * 0.12).toFixed(1)}px), 0)`;
-          ticking = false;
-        });
-      }, { passive: true });
-    }
-
-    // Glow kursor, hanya perangkat dengan mouse dan tanpa reduced motion
-    const glow = document.getElementById("cursorGlow");
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!reduce && fine && glow) {
-      let mx = 0, my = 0, gx = 0, gy = 0;
-      window.addEventListener("pointermove", (e) => {
-        mx = e.clientX; my = e.clientY; glow.classList.add("on");
-      }, { passive: true });
-      (function follow() {
-        gx += (mx - gx) * 0.12; gy += (my - gy) * 0.12;
-        glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-        requestAnimationFrame(follow);
-      })();
-    }
   }
 
   /* ---------- Init ---------- */
