@@ -1,192 +1,770 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Abraham | Independent Professional</title>
-  <meta name="description" content="Abraham is an independent professional working across business operations, digital development, administration, and creative problem-solving.">
-  <meta name="theme-color" content="#05060D">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Abraham | Independent Professional">
-  <meta property="og:description" content="Business operations, digital development, administration, and creative problem-solving.">
-  <meta property="og:image" content="assets/images/og-cover.svg">
-  <meta property="og:url" content="https://your-site.vercel.app">
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Abraham | Independent Professional</title>
+<meta name="description" content="Abraham is an independent professional working across business operations, digital development, administration, and creative problem-solving.">
+<meta name="theme-color" content="#05060D">
+<meta property="og:title" content="Abraham | Independent Professional">
+<meta property="og:description" content="Business operations, digital development, administration, and creative problem-solving.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --space:#05060D; --navy:#0A1024; --purple:#6C4BFF; --lavender:#A99BFF;
+  --text:#F5F5FF; --muted:#A3A8BD; --line:rgba(169,155,255,.16);
+  --glass:rgba(10,16,36,.62);
+  --display:"Instrument Serif",Georgia,serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pad:20px; --header:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--space);color:var(--text);font:400 16px/1.65 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--lavender);outline-offset:3px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+[hidden]{display:none!important}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--text);color:var(--space);padding:8px 14px}
+.skip:focus{top:12px}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(60% 45% at 80% 12%,rgba(108,75,255,.14),transparent 70%),
+  radial-gradient(50% 40% at 12% 70%,rgba(55,107,255,.1),transparent 70%),
+  linear-gradient(180deg,var(--space),var(--navy))}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.glow{position:fixed;left:0;top:0;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;background:radial-gradient(circle,rgba(169,155,255,.12),transparent 65%);transition:opacity .4s}
+.glow.on{opacity:1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:15px;font-weight:500;cursor:pointer;transition:border-color .3s,color .3s,background .3s;white-space:nowrap}
+.btn-primary{background:var(--text);color:var(--space);border-color:var(--text)}
+.btn-primary:hover{background:var(--lavender);border-color:var(--lavender)}
+.btn:hover{border-color:var(--lavender);color:var(--lavender)}
+.btn-primary:hover{color:var(--space)}
+.copy{min-height:36px;padding:6px 14px;font-size:13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;flex:0 0 auto;transition:border-color .3s,color .3s}
+.copy:hover{border-color:var(--lavender);color:var(--lavender)}
+
+/* header */
+.header{position:fixed;inset:0 0 auto 0;height:var(--header);z-index:50;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.header.scrolled{background:rgba(5,6,13,.9);border-bottom-color:var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.header-in{height:100%;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mark{font-family:var(--display);font-size:26px;display:inline-flex;align-items:center}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--lavender);margin-left:3px;box-shadow:0 0 10px var(--lavender)}
+.tools{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{min-width:38px;height:30px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--space)}
+.burger{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;position:relative}
+.burger i,.burger i::before,.burger i::after{position:absolute;left:50%;width:18px;height:1.5px;margin-left:-9px;background:var(--text);content:"";transition:transform .3s,background .3s}
+.burger i{top:50%;margin-top:-1px}
+.burger i::before{top:-6px;left:0;margin:0}
+.burger i::after{top:6px;left:0;margin:0}
+.burger[aria-expanded="true"] i{background:transparent}
+.burger[aria-expanded="true"] i::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] i::after{transform:translateY(-6px) rotate(-45deg)}
+.nav{position:fixed;inset:var(--header) 0 0 0;background:var(--space);padding:12px var(--pad) 40px;overflow-y:auto;display:none}
+.nav.open{display:block}
+.nav a{display:block;font-family:var(--display);font-size:26px;padding:14px 0;border-bottom:1px solid var(--line)}
+.nav a.active{color:var(--lavender)}
+
+/* sections */
+.wrap{max-width:1100px;margin:0 auto;padding:0 var(--pad)}
+section{padding:72px 0;scroll-margin-top:calc(var(--header) + 8px)}
+.eyebrow{color:var(--lavender);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:10px;letter-spacing:.02em}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--lavender);opacity:.7}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.05;letter-spacing:-.01em}
+.head{margin-bottom:32px}
+.head p.note{color:var(--muted);font-size:15px;margin-top:12px;max-width:52ch}
+.card{background:linear-gradient(180deg,rgba(169,155,255,.06),transparent 60%),var(--glass);border:1px solid var(--line);border-radius:16px;padding:22px}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-start;padding:calc(var(--header) + 8px) 0 56px;position:relative}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero .wrap > div{position:relative;z-index:1}
+.planet{position:absolute;z-index:-1;left:auto;right:-150px;top:50%;width:250px;aspect-ratio:1;margin:-125px 0 0 0;opacity:.8;border-radius:50%;background:radial-gradient(circle at 32% 30%,#cfc6ff 0%,var(--purple) 26%,#1d2a6b 58%,var(--navy) 82%);box-shadow:inset -30px -24px 60px rgba(5,6,13,.85),0 0 90px rgba(108,75,255,.3);animation:float 9s ease-in-out infinite}
+.planet .ring{position:absolute;left:-24%;right:-24%;top:44%;height:26%;border-radius:50%;border:1px solid rgba(169,155,255,.35);transform:rotate(-14deg);animation:orbit 60s linear infinite}
+@keyframes orbit{to{transform:rotate(346deg)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+.avail{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:40px}
+.avail i{width:7px;height:7px;border-radius:50%;background:var(--lavender);box-shadow:0 0 8px var(--lavender)}
+.hero h1{position:relative;z-index:0;font-family:var(--display);font-weight:400;font-size:clamp(3.6rem,20vw,11rem);line-height:.9;letter-spacing:-.035em;margin-left:-.04em}
+.hero .sub{font-size:clamp(1rem,4vw,1.25rem);margin:56px 0 12px}
+.hero .lead{font-family:var(--display);font-size:clamp(1.4rem,5.5vw,1.9rem);line-height:1.25;margin-bottom:14px;max-width:24ch}
+.hero .intro{color:var(--muted);font-size:15px;margin-bottom:28px}
+.actions{display:flex;flex-direction:column;gap:12px}
+
+/* origin */
+.facts{border-top:1px solid var(--line);margin-top:24px}
+.facts div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--muted);font-size:14px}
+.facts dd{font-size:15px}
+.lead2{font-family:var(--display);font-size:clamp(1.5rem,6vw,2rem);line-height:1.25;margin-bottom:14px}
+.body p{color:var(--muted);margin-bottom:12px;font-size:15px}
+
+/* constellation, archive, offer */
+.stack{display:grid;gap:14px}
+.cap h3,.svc h3{font-size:1.1rem;font-weight:500;margin-bottom:12px}
+.cap ul li{color:var(--muted);font-size:15px;padding:7px 0;border-top:1px solid var(--line)}
+.cap ul li:first-child{border-top:0;padding-top:0}
+.work{display:block;width:100%;text-align:left;color:inherit;background:var(--glass);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;padding:0;transition:border-color .3s}
+.work:hover{border-color:rgba(169,155,255,.4);box-shadow:0 14px 44px rgba(108,75,255,.16)}
+.media{aspect-ratio:16/10;background:radial-gradient(circle at 70% 30%,rgba(108,75,255,.35),transparent 55%),var(--navy);position:relative;overflow:hidden}
+.mini-planet{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;margin:-17% 0 0 -17%;border-radius:50%;background:radial-gradient(circle at 32% 30%,#cfc6ff 0%,var(--purple) 28%,#1d2a6b 60%,var(--navy) 85%);box-shadow:inset -10px -8px 20px rgba(5,6,13,.8),0 0 30px rgba(108,75,255,.25);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-55%,-18%)}to{transform:translate(55%,18%)}}
+@keyframes drift2{from{transform:translate(-8%,-48%)}to{transform:translate(-8%,48%)}}
+@keyframes drift3{from{transform:translate(-50%,42%)}to{transform:translate(50%,-42%)}}
+@keyframes drift4{0%{transform:translate(-45%,0)}50%{transform:translate(0,-38%)}100%{transform:translate(45%,0)}}
+.work:nth-child(1) .mini-planet{animation-duration:12s}
+.work:nth-child(2) .mini-planet{animation-name:drift2;animation-duration:16s}
+.work:nth-child(3) .mini-planet{animation-name:drift3;animation-duration:9s}
+.work:nth-child(4) .mini-planet{animation-name:drift4;animation-duration:20s;animation-timing-function:linear}
+.work-b{padding:18px 20px 20px}
+.work-b .cat{color:var(--muted);font-size:13px;margin-bottom:4px}
+.work-b h3{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1;margin-bottom:8px}
+.work-b p{color:var(--muted);font-size:15px;margin-bottom:12px}
+.badge{display:inline-block;font-size:12.5px;color:var(--lavender);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+
+/* journey */
+.tl{position:relative;padding-left:24px}
+.tl::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--lavender),var(--purple),transparent);opacity:.5}
+.tl > li{position:relative;padding-bottom:36px}
+.tl > li::before{content:"";position:absolute;left:-24px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--lavender);box-shadow:0 0 10px var(--lavender)}
+.tl h3{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.15;margin-bottom:4px}
+.tl .period{font-size:14px;color:var(--muted);margin-bottom:10px}
+.tl .sum{margin-bottom:10px;font-size:15px}
+.tl ul{display:grid;grid-template-columns:1fr;gap:6px}
+.tl ul li{position:static;padding:0 0 0 14px;color:var(--muted);font-size:15px}
+.tl ul li::before{display:none}
+
+/* services */
+.svc p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.svc a{font-size:14px;border-bottom:1px solid var(--lavender);padding-bottom:2px;display:inline-block}
+
+/* approach */
+.approach{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(10,16,36,.6),transparent)}
+.approach h2{font-size:clamp(2.6rem,11vw,4.4rem);margin-bottom:24px}
+.approach p{color:var(--muted);font-size:16px;margin-bottom:12px}
+.approach p:first-of-type{color:var(--text)}
+
+/* contact */
+.contact h2{font-size:clamp(2.6rem,11vw,5rem);margin:10px 0 16px}
+.contact .lead3{color:var(--muted);font-size:15px;margin-bottom:24px}
+.contact-btns{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.status{font-size:14px;color:var(--lavender);min-height:20px;margin-bottom:8px}
+.rows li{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rows a{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.rows .ic{width:20px;height:20px;flex:0 0 20px;color:var(--lavender)}
+.rows svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rows .lb{font-size:16px;flex:0 0 auto}
+.rows .vl{flex:1;min-width:0;text-align:right;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.rows a:hover .lb{color:var(--lavender)}
+.rows .dc{color:var(--text)}
+
+footer{padding:32px 0 44px;border-top:1px solid var(--line);font-size:14px;display:flex;flex-direction:column;gap:6px}
+
+/* back to top */
+.top{position:fixed;right:16px;bottom:16px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(10,16,36,.85);color:var(--text);font-size:18px;cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s,transform .3s}
+.top.show{opacity:1;transform:none;pointer-events:auto}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .back{position:absolute;inset:0;background:rgba(5,6,13,.88)}
+.dlg{position:relative;width:min(640px,100%);max-height:calc(100svh - 32px);overflow-y:auto;background:var(--navy);border:1px solid var(--line);border-radius:18px;padding:22px}
+.dlg .media{border-radius:12px;margin-bottom:18px}
+.dlg h3{font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1.1;margin:6px 0 12px}
+.dlg p{color:var(--muted);font-size:15px;margin-bottom:12px}
+.dlg dl div{display:grid;grid-template-columns:80px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.dlg dt{color:var(--muted)}
+.dlg .x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:22px;cursor:pointer}
+.dlg .btn{margin-top:14px}
+
+/* tablet and desktop */
+@media (min-width:760px){
+  .wrap{padding:0 40px}
+  section{padding:110px 0}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .split{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+  .works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .works .work:nth-child(4n+1),.works .work:nth-child(4n){grid-column:span 2}
+  .works .work:nth-child(4n+1) .media,.works .work:nth-child(4n) .media{aspect-ratio:21/8}
+  .svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .actions,.contact-btns{flex-direction:row;flex-wrap:wrap}
+  .tl ul{grid-template-columns:1fr 1fr;gap:6px 24px}
+  .tl > li{display:grid;grid-template-columns:5fr 7fr;gap:40px}
+  .planet{position:absolute;right:-240px;left:auto;top:50%;margin:-260px 0 0 0;width:520px;animation:float 9s ease-in-out infinite}
+  .hero{align-items:center}
+  .hero .sub{margin:22px 0 12px}
+  .hero .wrap{max-width:1100px}
+  .hero .wrap > div{max-width:640px}
+  .nav{position:static;display:block;background:none;padding:0;overflow:visible}
+  .nav ul{display:flex;gap:26px}
+  .nav a{font-family:var(--body);font-size:14px;color:var(--muted);padding:0;border:0}
+  .burger{display:none}
+  .header-in{padding:0 40px}
+  .glow{display:block}
+}
+@media (max-width:759px){.glow{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-  <div class="space-bg" aria-hidden="true"></div>
-  <canvas id="starfield" aria-hidden="true"></canvas>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
 
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+<header class="header" id="header">
+  <div class="header-in">
+    <a class="mark" href="#home" aria-label="Abraham">Abraham<span class="dot" aria-hidden="true"></span></a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#home" data-i="nav.home">Home</a></li>
+        <li><a href="#about" data-i="nav.about">About</a></li>
+        <li><a href="#capabilities" data-i="nav.cap">Capabilities</a></li>
+        <li><a href="#works" data-i="nav.works">Works</a></li>
+        <li><a href="#experience" data-i="nav.exp">Experience</a></li>
+        <li><a href="#services" data-i="nav.svc">Services</a></li>
+        <li><a href="#contact" data-i="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span class="sr" data-i="menu">Menu</span><i aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
 
-  <header class="site-header" id="siteHeader">
-    <div class="header-inner">
-      <a href="#home" class="wordmark" aria-label="Abraham, back to top">Abraham<span class="dot-mark" aria-hidden="true"></span></a>
-      <nav class="site-nav" id="siteNav" aria-label="Primary">
-        <ul>
-          <li><a href="#home" data-i18n="nav.home">Home</a></li>
-          <li><a href="#about" data-i18n="nav.about">About</a></li>
-          <li><a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a></li>
-          <li><a href="#works" data-i18n="nav.works">Works</a></li>
-          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
-          <li><a href="#services" data-i18n="nav.services">Services</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="header-tools">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang="id" aria-pressed="false">ID</button>
+<main id="main">
+  <section class="hero" id="home">
+    <div class="wrap">
+      
+      <div>
+        <p class="avail"><i aria-hidden="true"></i><span id="avail"></span></p>
+        <h1>Abraham<span>.</span><span class="planet" aria-hidden="true"><span class="ring"></span></span></h1>
+        <p class="sub" data-i="hero.sub" data-html="1">Independent Professional.<br>Business-minded. Creative-driven. Solution-oriented.</p>
+        <p class="lead" data-i="hero.lead">Exploring ideas, building solutions, and creating meaningful experiences across business and technology.</p>
+        <p class="intro" data-i="hero.intro">An independent professional interested in building practical solutions, exploring business opportunities, and turning ideas into meaningful projects. I work across business operations, digital development, administration, and creative problem-solving.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#works" data-i="hero.cta1">Explore My Universe</a>
+          <a class="btn" href="#contact" data-i="hero.cta2">Establish Connection</a>
         </div>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">
-          <span class="sr-only" data-i18n="menu">Menu</span>
-          <span class="bars" aria-hidden="true"></span>
-        </button>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main id="main">
-
-    <section id="home" class="hero section-anchor">
-      <div class="planet" id="planet" aria-hidden="true"><span class="ring"></span></div>
-      <div class="hero-inner">
-        <p class="availability">
-          <span class="availability-dot" aria-hidden="true"></span>
-          <span id="availabilityText"></span>
-        </p>
-        <h1 class="hero-title">Abraham<span class="period">.</span></h1>
-        <p class="hero-sub" data-i18n="hero.sub">Independent Professional.<br>Business-minded. Creative-driven. Solution-oriented.</p>
-        <p class="hero-lead" data-i18n="hero.lead">Exploring ideas, building solutions, and creating meaningful experiences across business and technology.</p>
-        <p class="hero-intro" data-i18n="hero.intro">An independent professional interested in building practical solutions, exploring business opportunities, and turning ideas into meaningful projects. I work across business operations, digital development, administration, and creative problem-solving.</p>
-        <div class="hero-actions">
-          <a href="#works" class="btn btn-primary" data-i18n="hero.cta1">Explore My Universe</a>
-          <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">Establish Connection</a>
-        </div>
+  <section id="about" class="reveal">
+    <div class="wrap split">
+      <div class="head">
+        <p class="eyebrow" data-i="story.about">Origin</p>
+        <h2 data-i="about.title">A little about how I work.</h2>
       </div>
-    </section>
-
-    <section id="about" class="section section-anchor reveal">
-      <div class="grid-asym">
-        <div class="section-head">
-          <h2 data-i18n="story.about">Origin</h2>
-          <p class="section-sub" data-i18n="about.title">A little about how I work.</p>
-        </div>
-        <div class="section-body glass">
-          <p class="lead" data-i18n="about.p1">I'm someone who enjoys understanding how things work, identifying problems, and finding practical ways to solve them.</p>
-          <p data-i18n="about.p2">My experience spans customer-facing operations, business management, administration, and independent digital projects.</p>
-          <p data-i18n="about.p3">I value execution over empty promises, continuous learning over assumptions, and long-term relationships over short-term gains.</p>
-          <dl class="facts">
-            <div><dt data-i18n="about.f1">Name</dt><dd>Abraham</dd></div>
-            <div><dt data-i18n="about.f2">Location</dt><dd>Indonesia</dd></div>
-            <div><dt data-i18n="about.f3">Languages</dt><dd>Indonesian, English</dd></div>
-            <div><dt data-i18n="about.f4">Background</dt><dd data-i18n="about.f4v">Business Operations and Digital Projects</dd></div>
-            <div><dt data-i18n="about.f5">Working approach</dt><dd data-i18n="about.f5v">Independent, adaptable, detail-oriented</dd></div>
-          </dl>
-        </div>
+      <div class="body">
+        <p class="lead2" data-i="about.p1">I'm someone who enjoys understanding how things work, identifying problems, and finding practical ways to solve them.</p>
+        <p data-i="about.p2">My experience spans customer-facing operations, business management, administration, and independent digital projects.</p>
+        <p data-i="about.p3">I value execution over empty promises, continuous learning over assumptions, and long-term relationships over short-term gains.</p>
+        <dl class="facts">
+          <div><dt data-i="about.f1">Name</dt><dd>Abraham</dd></div>
+          <div><dt data-i="about.f2">Location</dt><dd>Bekasi, Indonesia</dd></div>
+          <div><dt data-i="about.f3">Languages</dt><dd>Indonesian, English</dd></div>
+          <div><dt data-i="about.f4">Background</dt><dd data-i="about.f4v">Business Operations and Digital Projects</dd></div>
+          <div><dt data-i="about.f5">Working approach</dt><dd data-i="about.f5v">Independent, adaptable, detail-oriented</dd></div>
+        </dl>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="capabilities" class="section section-anchor reveal">
-      <div class="section-head wide">
-        <div>
-          <h2 data-i18n="story.cap">Constellation</h2>
-          <p class="section-sub" data-i18n="cap.title">Capabilities</p>
-        </div>
+  <section id="capabilities" class="reveal">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow" data-i="story.cap">Constellation</p><h2 data-i="cap.title">Capabilities</h2></div>
+      <div class="stack grid2" id="caps"></div>
+    </div>
+  </section>
+
+  <section id="works" class="reveal">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow" data-i="story.works">Mission Archive</p><h2 data-i="works.title">Selected works</h2><p class="note" data-i="works.note">Concept projects are shown as concepts. Client names are not disclosed.</p></div>
+      <div class="stack works" id="works-list"></div>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow" data-i="story.exp">Journey</p><h2 data-i="exp.title">Experience</h2></div>
+      <ol class="tl" id="timeline"></ol>
+    </div>
+  </section>
+
+  <section id="services" class="reveal">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow" data-i="story.svc">What I Offer</p><h2 data-i="svc.title">Services</h2><p class="note" data-i="svc.note">Pricing is discussed per project after a short conversation.</p></div>
+      <div class="stack svcs" id="svcs"></div>
+    </div>
+  </section>
+
+  <section class="approach reveal">
+    <div class="wrap split">
+      <h2 data-i="app.title">How I see work.</h2>
+      <div>
+        <p data-i="app.p1">I believe good work comes from understanding the problem before rushing toward a solution.</p>
+        <p data-i="app.p2">I value clarity, consistency, honest communication, and the ability to execute.</p>
+        <p data-i="app.p3">Not every idea deserves to become a business, but every good idea deserves to be examined properly.</p>
       </div>
-      <div class="cap-grid" id="capGrid"></div>
-    </section>
+    </div>
+  </section>
 
-    <section id="works" class="section section-anchor reveal">
-      <div class="section-head wide">
-        <div>
-          <h2 data-i18n="story.works">Mission Archive</h2>
-          <p class="section-sub" data-i18n="works.title">Selected works</p>
-        </div>
-        <p class="muted" data-i18n="works.note">Concept projects are shown as concepts. Client names are not disclosed.</p>
+  <section id="contact" class="contact reveal">
+    <div class="wrap">
+      <p class="eyebrow" data-i="story.contact">Establish Connection</p>
+      <h2 data-i="contact.title">Have something worth building?</h2>
+      <p class="lead3" data-i="contact.lead">Whether it's a professional opportunity, a collaboration, or a project idea, I'm open to meaningful conversations.</p>
+      <div class="contact-btns">
+        <a class="btn btn-primary" id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <button type="button" class="btn" id="copyMail" data-i="contact.copy">Copy email</button>
       </div>
-      <div class="works-grid" id="worksGrid"></div>
-    </section>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <ul class="rows" id="rows"></ul>
+    </div>
+  </section>
+</main>
 
-    <section id="experience" class="section section-anchor reveal">
-      <div class="section-head wide">
-        <div>
-          <h2 data-i18n="story.exp">Journey</h2>
-          <p class="section-sub" data-i18n="exp.title">Experience</p>
-        </div>
+<footer class="wrap">
+  <p>&copy; <span id="year"></span> Abraham.</p>
+  <p class="muted" data-i="footer">Built as a static site.</p>
+</footer>
+
+<button type="button" class="top" id="top" aria-label="Back to top">&uarr;</button>
+
+<div class="modal" id="modal" hidden>
+  <div class="back" data-close></div>
+  <article class="dlg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button type="button" class="x" data-close aria-label="Close">&times;</button>
+    <div class="media" id="mMedia"></div>
+    <p class="cat" id="mCat"></p>
+    <h3 id="mTitle"></h3>
+    <p id="mDesc"></p>
+    <dl>
+      <div><dt data-i="work.role">Role</dt><dd id="mRole"></dd></div>
+      <div><dt data-i="work.tools">Tools</dt><dd id="mTools"></dd></div>
+      <div><dt data-i="work.status">Status</dt><dd id="mStatus"></dd></div>
+    </dl>
+    <a class="btn" id="mLink" href="#" target="_blank" rel="noopener" data-i="work.link">Visit project</a>
+  </article>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ===== EDITABLE CONTENT (same content as content.js) ===== */
+const SITE = {
+  availability: { show: true, text: { en: "Open to select projects", id: "Terbuka untuk proyek tertentu" } },
+  capabilities: [
+    { title: { en: "Business & Operations", id: "Bisnis & Operasional" }, items: {
+      en: ["Daily operational management", "Inventory and stock management", "Cash flow awareness", "Customer relationship management", "Business process improvement"],
+      id: ["Manajemen operasional harian", "Pengelolaan inventaris dan stok", "Pemahaman arus kas", "Pengelolaan hubungan pelanggan", "Perbaikan proses bisnis"] } },
+    { title: { en: "Digital Development", id: "Pengembangan Digital" }, items: {
+      en: ["HTML, CSS, JavaScript", "Responsive websites", "Landing pages", "Interactive digital products", "AI-assisted development workflows"],
+      id: ["HTML, CSS, JavaScript", "Website responsif", "Landing page", "Produk digital interaktif", "Alur kerja pengembangan berbantuan AI"] } },
+    { title: { en: "Administration", id: "Administrasi" }, items: {
+      en: ["Data entry", "Document management", "Administrative support", "Reporting and record keeping", "Basic spreadsheet management"],
+      id: ["Entri data", "Pengelolaan dokumen", "Dukungan administrasi", "Pelaporan dan pencatatan", "Pengelolaan spreadsheet dasar"] } },
+    { title: { en: "Creative & Communication", id: "Kreatif & Komunikasi" }, items: {
+      en: ["Graphic design", "Branding concepts", "Copywriting", "Social media content", "Digital communication"],
+      id: ["Desain grafis", "Konsep branding", "Copywriting", "Konten media sosial", "Komunikasi digital"] } }
+  ],
+  projects: [
+    { title: "CV Studio", category: { en: "Digital Product / Web Development", id: "Produk Digital / Pengembangan Web" },
+      description: { en: "A browser-based CV creation platform designed to simplify the process of building professional and ATS-friendly resumes.", id: "Platform pembuat CV berbasis browser yang dirancang untuk mempermudah penyusunan CV profesional dan ramah ATS." },
+      role: { en: "Designer and developer", id: "Desainer dan pengembang" }, tools: "HTML, CSS, JavaScript",
+      status: { en: "Personal Project", id: "Proyek Pribadi" }, link: "" },
+    { title: { en: "Business Website", id: "Website Bisnis" }, category: { en: "Web Development", id: "Pengembangan Web" },
+      description: { en: "Website concepts and digital storefront solutions for small businesses, focusing on clear information architecture and customer conversion.", id: "Konsep website dan solusi etalase digital untuk usaha kecil, dengan fokus pada struktur informasi yang jelas dan konversi pelanggan." },
+      role: { en: "Concept and front-end development", id: "Konsep dan pengembangan front-end" }, tools: "HTML, CSS, JavaScript",
+      status: { en: "Concept Project", id: "Proyek Konsep" }, link: "" },
+    { title: { en: "Interactive Digital Experiences", id: "Pengalaman Digital Interaktif" }, category: { en: "Creative Development", id: "Pengembangan Kreatif" },
+      description: { en: "Custom interactive HTML experiences, including personalized digital gifts, animations, and lightweight browser-based games.", id: "Pengalaman HTML interaktif kustom, termasuk hadiah digital personal, animasi, dan game ringan berbasis browser." },
+      role: { en: "Designer and developer", id: "Desainer dan pengembang" }, tools: "HTML, CSS, JavaScript",
+      status: { en: "Personal Project", id: "Proyek Pribadi" }, link: "" },
+    { title: { en: "Business Operations", id: "Operasional Bisnis" }, category: { en: "Business Management", id: "Manajemen Bisnis" },
+      description: { en: "Practical experience in managing daily business operations, customer service, stock monitoring, and operational workflows.", id: "Pengalaman praktis mengelola operasional harian, layanan pelanggan, pemantauan stok, dan alur kerja operasional." },
+      role: { en: "Operations", id: "Operasional" }, tools: { en: "Stock sheets, POS, customer service", id: "Catatan stok, POS, layanan pelanggan" },
+      status: { en: "Professional Experience", id: "Pengalaman Profesional" }, link: "" }
+  ],
+  experience: [
+    { role: { en: "Barista / Service Operations", id: "Barista / Operasional Layanan" }, period: { en: "Approximately two years", id: "Sekitar dua tahun" },
+      summary: { en: "Customer service and hospitality across daily outlet operations.", id: "Layanan pelanggan dan hospitality dalam operasional outlet harian." },
+      points: { en: ["Beverage preparation", "Customer service and order handling", "Daily outlet operations", "Stock preparation", "Maintaining cleanliness", "Supporting operational workflows"],
+                id: ["Penyiapan minuman", "Layanan pelanggan dan penanganan pesanan", "Operasional outlet harian", "Persiapan stok", "Menjaga kebersihan", "Mendukung alur kerja operasional"] } },
+    { role: { en: "Administrative Support", id: "Dukungan Administrasi" }, period: { en: "", id: "" },
+      summary: { en: "Document handling, record keeping, and reporting.", id: "Pengelolaan dokumen, pencatatan, dan pelaporan." }, points: { en: [], id: [] } },
+    { role: { en: "Independent Project Development", id: "Pengembangan Proyek Mandiri" }, period: { en: "", id: "" },
+      summary: { en: "Web tools, digital products, and creative builds.", id: "Alat web, produk digital, dan karya kreatif." }, points: { en: [], id: [] } }
+  ],
+  services: [
+    { title: { en: "Business Website Development", id: "Pembuatan Website Bisnis" }, description: { en: "Clear, fast websites that explain what a business does and make it easy to get in touch.", id: "Website yang jelas dan cepat untuk menjelaskan apa yang dilakukan usaha dan memudahkan pelanggan menghubungi." } },
+    { title: { en: "Landing Page Creation", id: "Pembuatan Landing Page" }, description: { en: "Focused single pages built around one offer and one clear action.", id: "Halaman tunggal yang fokus pada satu penawaran dan satu tindakan yang jelas." } },
+    { title: { en: "Custom HTML Templates", id: "Template HTML Kustom" }, description: { en: "Reusable HTML templates adapted to your brand and content.", id: "Template HTML yang bisa dipakai ulang dan disesuaikan dengan brand serta konten Anda." } },
+    { title: { en: "Digital Product Development", id: "Pengembangan Produk Digital" }, description: { en: "Small browser-based tools and interactive products built for real use.", id: "Alat berbasis browser dan produk interaktif kecil yang dibuat untuk dipakai sungguhan." } },
+    { title: { en: "Administrative Support", id: "Dukungan Administrasi" }, description: { en: "Data entry, document organization, and spreadsheet work handled carefully.", id: "Entri data, pengorganisasian dokumen, dan pekerjaan spreadsheet yang dikerjakan dengan teliti." } },
+    { title: { en: "Creative Content & Design", id: "Konten & Desain Kreatif" }, description: { en: "Graphic design, copywriting, and social media content for small brands.", id: "Desain grafis, copywriting, dan konten media sosial untuk brand kecil." } }
+  ],
+  contact: {
+    whatsappNumber: "6283160843023",
+    whatsappMessage: { en: "Hi Abraham, I'd like to discuss a project.", id: "Halo Abraham, saya ingin mendiskusikan sebuah proyek." },
+    email: "mhjabraham@gmail.com",
+
+  }
+};
+
+/* ===== UI STRINGS ===== */
+const UI = {
+  en: {
+    skip: "Skip to content", menu: "Menu",
+    "nav.home": "Home", "nav.about": "About", "nav.cap": "Capabilities", "nav.works": "Works", "nav.exp": "Experience", "nav.svc": "Services", "nav.contact": "Contact",
+    "hero.sub": "Independent Professional.<br>Business-minded. Creative-driven. Solution-oriented.",
+    "hero.lead": "Exploring ideas, building solutions, and creating meaningful experiences across business and technology.",
+    "hero.intro": "An independent professional interested in building practical solutions, exploring business opportunities, and turning ideas into meaningful projects. I work across business operations, digital development, administration, and creative problem-solving.",
+    "hero.cta1": "Explore My Universe", "hero.cta2": "Establish Connection",
+    "story.about": "Origin", "story.cap": "Constellation", "story.works": "Mission Archive", "story.exp": "Journey", "story.svc": "What I Offer", "story.contact": "Establish Connection",
+    "about.title": "A little about how I work.",
+    "about.p1": "I'm someone who enjoys understanding how things work, identifying problems, and finding practical ways to solve them.",
+    "about.p2": "My experience spans customer-facing operations, business management, administration, and independent digital projects.",
+    "about.p3": "I value execution over empty promises, continuous learning over assumptions, and long-term relationships over short-term gains.",
+    "about.f1": "Name", "about.f2": "Location", "about.f3": "Languages", "about.f4": "Background", "about.f4v": "Business Operations and Digital Projects", "about.f5": "Working approach", "about.f5v": "Independent, adaptable, detail-oriented",
+    "cap.title": "Capabilities", "works.title": "Selected works", "works.note": "Concept projects are shown as concepts. Client names are not disclosed.",
+    "work.role": "Role", "work.tools": "Tools", "work.status": "Status", "work.link": "Visit project",
+    "exp.title": "Experience", "svc.title": "Services", "svc.note": "Pricing is discussed per project after a short conversation.", "svc.cta": "Make an inquiry",
+    "app.title": "How I see work.",
+    "app.p1": "I believe good work comes from understanding the problem before rushing toward a solution.",
+    "app.p2": "I value clarity, consistency, honest communication, and the ability to execute.",
+    "app.p3": "Not every idea deserves to become a business, but every good idea deserves to be examined properly.",
+    "contact.title": "Have something worth building?",
+    "contact.lead": "Whether it's a professional opportunity, a collaboration, or a project idea, I'm open to meaningful conversations.",
+    "contact.copy": "Copy email", "contact.copied": "Email copied.", "contact.copyFail": "Could not copy. Please type the address manually.",
+    "contact.whatsapp": "WhatsApp", "contact.email": "Email", "contact.telegram": "Telegram", "contact.discord": "Discord",
+    "contact.linkedin": "LinkedIn", "contact.instagram": "Instagram", "contact.github": "GitHub",
+    "copyBtn": "Copy", "copied": "Copied", "copyFail": "Failed",
+    "footer": "Built as a static site.", "close": "Close"
+  },
+  id: {
+    skip: "Lewati ke konten", menu: "Menu",
+    "nav.home": "Beranda", "nav.about": "Tentang", "nav.cap": "Kemampuan", "nav.works": "Karya", "nav.exp": "Pengalaman", "nav.svc": "Layanan", "nav.contact": "Kontak",
+    "hero.sub": "Profesional Mandiri.<br>Berpikir bisnis. Didorong kreativitas. Berorientasi solusi.",
+    "hero.lead": "Menjelajahi ide, membangun solusi, dan menciptakan pengalaman bermakna di bidang bisnis dan teknologi.",
+    "hero.intro": "Saya seorang profesional mandiri yang tertarik membangun solusi praktis, menjajaki peluang bisnis, dan mengubah ide menjadi proyek yang bermakna. Saya bekerja di bidang operasional bisnis, pengembangan digital, administrasi, dan pemecahan masalah secara kreatif.",
+    "hero.cta1": "Jelajahi Semesta Saya", "hero.cta2": "Bangun Koneksi",
+    "story.about": "Asal Mula", "story.cap": "Konstelasi", "story.works": "Arsip Misi", "story.exp": "Perjalanan", "story.svc": "Yang Saya Tawarkan", "story.contact": "Bangun Koneksi",
+    "about.title": "Sedikit tentang cara saya bekerja.",
+    "about.p1": "Saya senang memahami cara kerja sesuatu, mengenali masalah, lalu mencari cara praktis untuk menyelesaikannya.",
+    "about.p2": "Pengalaman saya mencakup operasional layanan pelanggan, manajemen usaha, administrasi, dan proyek digital mandiri.",
+    "about.p3": "Saya lebih menghargai eksekusi daripada janji kosong, belajar terus-menerus daripada berasumsi, dan hubungan jangka panjang daripada keuntungan sesaat.",
+    "about.f1": "Nama", "about.f2": "Lokasi", "about.f3": "Bahasa", "about.f4": "Latar belakang", "about.f4v": "Operasional Bisnis dan Proyek Digital", "about.f5": "Pendekatan kerja", "about.f5v": "Mandiri, adaptif, teliti",
+    "cap.title": "Kemampuan", "works.title": "Karya pilihan", "works.note": "Proyek konsep ditampilkan sebagai konsep. Nama klien tidak dipublikasikan.",
+    "work.role": "Peran", "work.tools": "Alat", "work.status": "Status", "work.link": "Kunjungi proyek",
+    "exp.title": "Pengalaman", "svc.title": "Layanan", "svc.note": "Harga dibahas per proyek setelah percakapan singkat.", "svc.cta": "Ajukan pertanyaan",
+    "app.title": "Cara saya memandang pekerjaan.",
+    "app.p1": "Saya percaya pekerjaan yang baik lahir dari memahami masalah sebelum terburu-buru mencari solusi.",
+    "app.p2": "Saya menghargai kejelasan, konsistensi, komunikasi yang jujur, dan kemampuan untuk mengeksekusi.",
+    "app.p3": "Tidak setiap ide layak menjadi bisnis, tetapi setiap ide yang baik layak dikaji dengan benar.",
+    "contact.title": "Ada sesuatu yang layak dibangun?",
+    "contact.lead": "Baik itu peluang profesional, kolaborasi, atau ide proyek, saya terbuka untuk percakapan yang bermakna.",
+    "contact.copy": "Salin email", "contact.copied": "Email disalin.", "contact.copyFail": "Gagal menyalin. Silakan ketik alamatnya secara manual.",
+    "contact.whatsapp": "WhatsApp", "contact.email": "Email", "contact.telegram": "Telegram", "contact.discord": "Discord",
+    "contact.linkedin": "LinkedIn", "contact.instagram": "Instagram", "contact.github": "GitHub",
+    "copyBtn": "Salin", "copied": "Tersalin", "copyFail": "Gagal",
+    "footer": "Dibangun sebagai situs statis.", "close": "Tutup"
+  }
+};
+
+let lang = "en";
+const t = (k) => (UI[lang][k] !== undefined ? UI[lang][k] : UI.en[k] || k);
+const pick = (v) => (v && typeof v === "object" && !Array.isArray(v) ? (v[lang] ?? v.en ?? "") : v);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = (id) => document.getElementById(id);
+
+const ICON = {
+  email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>',
+  telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg>',
+  discord: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 2 2-4a8 8 0 1 1 15-5z"/></svg>',
+  link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
+};
+
+function waLink(service) {
+  const base = pick(SITE.contact.whatsappMessage);
+  const msg = service ? `${base} (${service})` : base;
+  return `https://wa.me/${SITE.contact.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+}
+
+/* ===== RENDER ===== */
+function renderCaps() {
+  $("caps").innerHTML = SITE.capabilities.map((c) =>
+    `<article class="card cap"><h3>${esc(pick(c.title))}</h3><ul>${pick(c.items).map((i) => `<li>${esc(i)}</li>`).join("")}</ul></article>`).join("");
+}
+
+function renderWorks() {
+  $("works-list").innerHTML = SITE.projects.map((p, i) => `
+    <button type="button" class="work" data-p="${i}">
+      <div class="media"><span class="mini-planet" aria-hidden="true"></span></div>
+      <div class="work-b">
+        <p class="cat">${esc(pick(p.category))}</p>
+        <h3>${esc(pick(p.title))}</h3>
+        <p>${esc(pick(p.description))}</p>
+        <span class="badge">${esc(pick(p.status))}</span>
       </div>
-      <ol class="timeline" id="timeline"></ol>
-    </section>
+    </button>`).join("");
+  document.querySelectorAll(".work").forEach((b) => b.addEventListener("click", () => openProject(SITE.projects[b.dataset.p], b)));
+}
 
-    <section id="services" class="section section-anchor reveal">
-      <div class="section-head wide">
-        <div>
-          <h2 data-i18n="story.svc">What I Offer</h2>
-          <p class="section-sub" data-i18n="svc.title">Services</p>
-        </div>
-        <p class="muted" data-i18n="svc.note">Pricing is discussed per project after a short conversation.</p>
+function renderTimeline() {
+  $("timeline").innerHTML = SITE.experience.map((e) => `
+    <li>
+      <div>
+        <h3>${esc(pick(e.role))}</h3>
+        ${pick(e.period) ? `<p class="period">${esc(pick(e.period))}</p>` : ""}
       </div>
-      <div class="services-grid" id="servicesGrid"></div>
-    </section>
-
-    <section id="approach" class="section approach reveal">
-      <div class="approach-inner">
-        <h2 class="approach-title" data-i18n="app.title">How I see work.</h2>
-        <div class="approach-text glass">
-          <p data-i18n="app.p1">I believe good work comes from understanding the problem before rushing toward a solution.</p>
-          <p data-i18n="app.p2">I value clarity, consistency, honest communication, and the ability to execute.</p>
-          <p data-i18n="app.p3">Not every idea deserves to become a business, but every good idea deserves to be examined properly.</p>
-        </div>
+      <div>
+        <p class="sum">${esc(pick(e.summary))}</p>
+        ${pick(e.points).length ? `<ul>${pick(e.points).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       </div>
-    </section>
+    </li>`).join("");
+}
 
-    <section id="contact" class="section section-anchor contact reveal">
-      <div class="contact-inner">
-        <p class="section-sub" data-i18n="story.contact">Establish Connection</p>
-        <h2 class="contact-title" data-i18n="contact.title">Have something worth building?</h2>
-        <p class="contact-lead" data-i18n="contact.lead">Whether it's a professional opportunity, a collaboration, or a project idea, I'm open to meaningful conversations.</p>
-        <div class="contact-primary">
-          <a id="waPrimary" class="btn btn-primary" href="#" target="_blank" rel="noopener">WhatsApp</a>
-          <button type="button" class="btn btn-ghost" id="copyEmail" data-i18n="contact.copy">Copy email</button>
-          <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
-        </div>
-        <ul class="contact-links" id="contactLinks"></ul>
-      </div>
-    </section>
-  </main>
+function renderServices() {
+  $("svcs").innerHTML = SITE.services.map((s) => `
+    <article class="card svc">
+      <h3>${esc(pick(s.title))}</h3>
+      <p>${esc(pick(s.description))}</p>
+      <a href="${waLink(pick(s.title))}" target="_blank" rel="noopener">${t("svc.cta")}</a>
+    </article>`).join("");
+}
 
-  <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Abraham.</p>
-    <p class="muted" data-i18n="footer">Built as a static site.</p>
-  </footer>
+function renderContact() {
+  const c = SITE.contact;
+  const rows = [
+    { ic: "email", label: "contact.email", href: `mailto:${c.email}`, text: c.email, show: c.email },
+    { ic: "link", label: "contact.whatsapp", href: waLink(), show: c.whatsappNumber },
+    { ic: "telegram", label: "contact.telegram", href: c.telegramUrl, text: c.telegramHandle, show: c.telegramUrl },
+    { ic: "link", label: "contact.linkedin", href: c.linkedin, show: c.linkedin },
+    { ic: "link", label: "contact.instagram", href: c.instagram, show: c.instagram },
+    { ic: "link", label: "contact.github", href: c.github, show: c.github }
+  ].filter((r) => r.show);
 
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
-    <span aria-hidden="true">&uarr;</span>
-  </button>
+  let html = rows.map((r) => {
+    const ext = /^https?:/.test(r.href) ? ' target="_blank" rel="noopener"' : "";
+    return `<li><a href="${esc(r.href)}"${ext}><span class="ic">${ICON[r.ic]}</span><span class="lb">${t(r.label)}</span><span class="vl">${esc(r.text || "")}</span></a></li>`;
+  }).join("");
 
-  <div class="modal" id="projectModal" hidden>
-    <div class="modal-backdrop" data-close></div>
-    <article class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
-      <img id="modalImg" src="" alt="" width="1200" height="800">
-      <p class="muted" id="modalCat"></p>
-      <h3 id="modalTitle"></h3>
-      <p id="modalDesc"></p>
-      <dl class="facts small">
-        <div><dt data-i18n="work.role">Role</dt><dd id="modalRole"></dd></div>
-        <div><dt data-i18n="work.tools">Tools</dt><dd id="modalTools"></dd></div>
-        <div><dt data-i18n="work.status">Status</dt><dd id="modalStatus"></dd></div>
-      </dl>
-      <a id="modalLink" class="btn btn-ghost" href="#" target="_blank" rel="noopener" data-i18n="work.link">Visit project</a>
-    </article>
-  </div>
+  if (c.discordUsername) {
+    html += `<li>
+      <span class="ic">${ICON.discord}</span>
+      <span class="lb">${t("contact.discord")}</span>
+      <span class="vl dc">${esc(c.discordUsername)}</span>
+      <button type="button" class="copy" data-copy="${esc(c.discordUsername)}" aria-label="${t("copyBtn")} ${esc(c.discordUsername)}">${t("copyBtn")}</button>
+    </li>`;
+  }
+  $("rows").innerHTML = html;
+  $("wa").href = waLink();
+}
 
-  <script src="content.js"></script>
-  <script src="script.js"></script>
+function renderAvail() {
+  const el = document.querySelector(".avail");
+  if (!SITE.availability.show) { el.hidden = true; return; }
+  $("avail").textContent = pick(SITE.availability.text);
+}
+
+function renderStatic() {
+  document.querySelectorAll("[data-i]").forEach((el) => {
+    const k = el.dataset.i;
+    if (el.dataset.html) el.innerHTML = t(k);
+    else el.textContent = t(k);
+  });
+}
+
+function applyLang(l) {
+  lang = l === "id" ? "id" : "en";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  renderStatic(); renderAvail(); renderCaps(); renderWorks(); renderTimeline(); renderServices(); renderContact();
+  try { localStorage.setItem("abraham-lang", lang); } catch (_) {}
+}
+
+/* ===== MODAL ===== */
+let lastFocus = null;
+function openProject(p, from) {
+  lastFocus = from;
+  $("mMedia").style.display = "block";
+  $("mCat").textContent = pick(p.category);
+  $("mTitle").textContent = pick(p.title);
+  $("mDesc").textContent = pick(p.description);
+  $("mRole").textContent = pick(p.role);
+  $("mTools").textContent = pick(p.tools);
+  $("mStatus").textContent = pick(p.status);
+  const link = $("mLink");
+  link.hidden = !p.link;
+  link.href = p.link || "#";
+  $("modal").hidden = false;
+  document.body.classList.add("lock");
+  document.querySelector("#modal .x").focus();
+}
+function closeProject() {
+  if ($("modal").hidden) return;
+  $("modal").hidden = true;
+  document.body.classList.remove("lock");
+  if (lastFocus) lastFocus.focus();
+}
+
+/* ===== COPY ===== */
+async function copyText(text, btn, okKey, failKey) {
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = t(okKey);
+  } catch (_) {
+    btn.textContent = t(failKey);
+  }
+  setTimeout(() => (btn.textContent = btn.dataset.label || t("copyBtn")), 2000);
+}
+
+/* ===== STARFIELD ===== */
+function startStars() {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const phone = matchMedia("(max-width: 759px)").matches;
+  const cv = $("stars"), ctx = cv.getContext("2d");
+  let w, h, stars = [], raf, last = 0;
+
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    w = innerWidth; h = innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    cv.style.width = w + "px"; cv.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(200, (w * h) / 7000) * (phone ? 0.4 : 1));
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.1 + 0.2, z: Math.random() * 0.8 + 0.2, tw: Math.random() * 6.28 }));
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      const a = (0.3 + 0.5 * (0.5 + 0.5 * Math.sin(s.tw + t * 0.001 * (0.6 + s.z)))) * s.z;
+      ctx.fillStyle = `rgba(245,245,255,${a.toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * s.z + 0.2, 0, 6.283); ctx.fill();
+    }
+  }
+  function step(t) {
+    if (phone && t - last < 33) { raf = requestAnimationFrame(step); return; }
+    last = t;
+    for (const s of stars) { s.y += 0.035 * s.z; if (s.y > h) { s.y = 0; s.x = Math.random() * w; } }
+    draw(t);
+    raf = requestAnimationFrame(step);
+  }
+  size();
+  if (reduce) { draw(0); } else { raf = requestAnimationFrame(step); }
+  addEventListener("resize", () => { size(); if (reduce) draw(0); });
+  document.addEventListener("visibilitychange", () => {
+    if (reduce) return;
+    if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(step);
+  });
+}
+
+/* ===== INIT ===== */
+function init() {
+  $("year").textContent = new Date().getFullYear();
+
+  // header, burger, nav
+  const header = $("header"), nav = $("nav"), burger = $("burger");
+  const setNav = (open) => {
+    nav.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("lock", open);
+  };
+  burger.addEventListener("click", () => setNav(!nav.classList.contains("open")));
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setNav(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { setNav(false); closeProject(); } });
+
+  const top = $("top");
+  const onScroll = () => {
+    header.classList.toggle("scrolled", scrollY > 20);
+    top.classList.toggle("show", scrollY > 600);
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  top.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+
+  // active nav link
+  const links = [...nav.querySelectorAll("a")];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  ["about", "capabilities", "works", "experience", "services", "contact"].forEach((id) => { const el = $(id); if (el) io.observe(el); });
+
+  // reveal on scroll
+  const rv = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); rv.unobserve(en.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".reveal").forEach((el) => rv.observe(el));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+
+  // language
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+  // modal close
+  document.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", closeProject));
+
+  // copy email
+  $("copyMail").addEventListener("click", async () => {
+    const st = $("status");
+    try { await navigator.clipboard.writeText(SITE.contact.email); st.textContent = t("contact.copied"); }
+    catch (_) { st.textContent = t("contact.copyFail"); }
+    setTimeout(() => (st.textContent = ""), 3000);
+  });
+
+  // copy discord (delegated, survives re-render)
+  $("rows").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    b.dataset.label = t("copyBtn");
+    copyText(b.dataset.copy, b, "copied", "copyFail");
+  });
+
+  let saved = "en";
+  try { saved = localStorage.getItem("abraham-lang") || "en"; } catch (_) {}
+  applyLang(saved);
+  renderCaps();
+  startStars();
+
+  // glow kursor, hanya desktop dengan mouse
+  const glow = $("glow");
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let mx = 0, my = 0, gx = 0, gy = 0;
+    addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; glow.classList.add("on"); }, { passive: true });
+    (function follow() {
+      gx += (mx - gx) * 0.12; gy += (my - gy) * 0.12;
+      glow.style.transform = `translate3d(${gx}px,${gy}px,0)`;
+      requestAnimationFrame(follow);
+    })();
+  }
+}
+document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
 </body>
 </html>
